@@ -1,0 +1,34 @@
+<div class="detail-container">
+  <div *ngIf="loading()" class="status-msg">Loading book details...</div>
+  <div *ngIf="error()" class="error-msg">{{ error() }}</div>
+
+  <div *ngIf="!loading() && !error() && book()" class="book-card">
+    
+    <a routerLink="/books" class="back-link">← Back to Library</a>
+
+    <div class="book-header">
+      <h2>{{ book()?.title }}</h2>
+      <h3 class="author">By {{ book()?.author }}</h3>
+      
+      <div class="tags">
+        <span class="badge genre">{{ book()?.genre }}</span>
+        <span class="badge year">{{ book()?.year }}</span>
+      </div>
+    </div>
+
+    <div class="book-body">
+      <h4>Overview</h4>
+      <p>{{ book()?.description }}</p>
+    </div>
+
+    <div class="actions">
+      <button 
+        class="fav-btn" 
+        (click)="bookStore.toggleFavorite(book()!.id)"
+        [class.is-fav]="bookStore.favoriteIds().includes(book()!.id)">
+        {{ bookStore.favoriteIds().includes(book()!.id) ? '★ Remove from Favorites' : '☆ Add to Favorites' }}
+      </button>
+    </div>
+
+  </div>
+</div>

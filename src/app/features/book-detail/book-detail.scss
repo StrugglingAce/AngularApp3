@@ -1,0 +1,86 @@
+.detail-container {
+  max-width: 600px;
+  margin: 40px auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.status-msg, .error-msg {
+  text-align: center;
+  padding: 20px;
+  font-size: 1.2rem;
+}
+
+.error-msg {
+  color: #dc2626;
+  background: #fee2e2;
+  border-radius: 8px;
+}
+
+.book-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  
+  &:hover { text-decoration: underline; }
+}
+
+.book-header {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+
+  h2 { margin: 0 0 8px 0; font-size: 2rem; color: #111827; }
+  .author { margin: 0 0 16px 0; font-size: 1.1rem; color: #4b5563; font-weight: normal; }
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  
+  &.genre { background: #dbeafe; color: #1e40af; }
+  &.year { background: #f3f4f6; color: #374151; }
+}
+
+.book-body {
+  h4 { margin: 0 0 10px 0; color: #374151; }
+  p { line-height: 1.6; color: #4b5563; margin: 0 0 24px 0; }
+}
+
+.fav-btn {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e7eb;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover { background: #f9fafb; }
+  
+  &.is-fav {
+    background: #fef08a;
+    border-color: #facc15;
+    color: #854d0e;
+    
+    &:hover { background: #fde047; }
+  }
+}
